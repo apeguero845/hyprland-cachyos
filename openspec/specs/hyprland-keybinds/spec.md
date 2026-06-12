@@ -8,7 +8,7 @@ Define todos los atajos de teclado para navegación de workspaces, manejo de ven
 
 ### Requirement: Application launchers
 
-The system MUST define keybindings for launching: Kitty (SUPER+Q), Rofi/Wofi (SUPER+R), Ranger (SUPER+E), browser (SUPER+B).
+The system MUST define keybindings for launching: Kitty (SUPER+Q), Rofi (SUPER+R), Ranger (SUPER+E), browser (SUPER+B).
 
 #### Scenario: Launch Kitty
 
@@ -20,7 +20,7 @@ The system MUST define keybindings for launching: Kitty (SUPER+Q), Rofi/Wofi (SU
 
 - GIVEN a running Hyprland session
 - WHEN the user presses SUPER+R
-- THEN the app launcher (wofi) MUST open
+- THEN the app launcher (rofi -show drun) MUST open
 
 ### Requirement: Workspace navigation
 
@@ -47,6 +47,16 @@ The system MUST support toggle floating (SUPER+F), fullscreen (SUPER+SHIFT+F), k
 - GIVEN a tiled window
 - WHEN the user presses SUPER+F
 - THEN the window MUST toggle to floating mode
+
+### Requirement: Power menu keybind
+
+The system SHOULD bind SUPER+ESC to open the power menu via rofi.
+
+#### Scenario: Power menu via keybind
+
+- GIVEN a running Hyprland session
+- WHEN the user presses SUPER+ESC
+- THEN the power menu SHOULD open with lock, logout, suspend, reboot, shutdown options
 
 ### Requirement: Media and volume control
 

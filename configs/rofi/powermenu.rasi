@@ -1,0 +1,57 @@
+/**
+ * Rofi power menu theme — Catppuccin Mocha
+ */
+
+* {
+    bg: #1e1e2e;
+    fg: #cdd6f4;
+    highlight: #89b4fa;
+    urgent: #f38ba8;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 280;
+    spacing: 8;
+    padding: 12;
+    background-color: @bg;
+    border: 2px solid #313244;
+    border-radius: 10;
+    location: north;
+    anchor: north;
+}
+
+listview {
+    spacing: 4;
+    padding: 4;
+    lines: 5;
+    columns: 1;
+}
+
+element {
+    padding: 12;
+    border-radius: 6;
+    text-color: @fg;
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+element selected {
+    background-color: #313244;
+    text-color: @highlight;
+}
+
+element urgent {
+    background-color: transparent;
+    text-color: @urgent;
+}
+
+element urgent selected {
+    background-color: #313244;
+    text-color: @urgent;
+}
+
+inputbar {
+    enabled: false;
+}

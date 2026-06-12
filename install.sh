@@ -68,10 +68,12 @@ PACKAGES_CORE=(
     waybar
     kitty
     ranger
-    wofi
-    hyprpaper
+    rofi-wayland
+    swww
     hyprlock
     hypridle
+    bluez
+    bluez-utils
 )
 
 PACKAGES_UTIL=(
@@ -166,7 +168,7 @@ install_packages() {
 backup_configs() {
     echo -e "\n${CYAN}── Backing up existing configs ──${NC}"
 
-    local dirs_to_backup=("hypr" "waybar" "kitty" "ranger" "hyprpaper")
+    local dirs_to_backup=("hypr" "waybar" "kitty" "ranger" "rofi")
     local has_backup=false
     local timestamp
     timestamp="$(date +%Y%m%d-%H%M%S)"
@@ -280,6 +282,25 @@ apply_nvidia_workarounds() {
     ok "NVIDIA environment variables applied"
 }
 
+# ── Enable Services ─────────────────────────────────────────────────────────
+enable_services() {
+    echo -e "\n${CYAN}── Enabling services ──${NC}"
+
+    if [[ "$DRY_RUN" == true ]]; then
+        warn "[DRY-RUN] Would enable: bluetooth.service"
+        return
+    fi
+
+    # Bluetooth — enable if bluez is installed
+    if command -v bluetoothctl &>/dev/null; then
+        if sudo systemctl enable --now bluetooth.service &>/dev/null; then
+            ok "Bluetooth service enabled"
+        else
+            warn "Could not enable bluetooth.service — may need manual setup"
+        fi
+    fi
+}
+
 # ── Wallpaper ───────────────────────────────────────────────────────────────
 setup_wallpaper() {
     echo -e "\n${CYAN}── Setting up wallpaper ──${NC}"
@@ -347,6 +368,7 @@ main() {
     backup_configs
     deploy_configs
     apply_nvidia_workarounds
+    enable_services
     setup_wallpaper
     print_summary
 }

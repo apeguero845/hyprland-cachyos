@@ -68,6 +68,31 @@
     padding: 0 4px;
 }
 
+#top #bluetooth {
+    color: @blue;
+    padding: 0 8px;
+}
+
+#top #cpu {
+    color: @yellow;
+    padding: 0 8px;
+}
+
+#top #memory {
+    color: @green;
+    padding: 0 8px;
+}
+
+#top #custom-power {
+    color: @red;
+    padding: 0 8px;
+    font-size: 16px;
+}
+
+#top #custom-power:hover {
+    color: @mauve;
+}
+
 /* ── Bottom Bar ──────────────────────────────────────────────────────────── */
 #bottom {
     background: @mantle;
@@ -88,14 +113,4 @@
 
 #bottom #window {
     color: @subtext;
-}
-
-#bottom #cpu {
-    color: @yellow;
-    padding: 0 8px;
-}
-
-#bottom #memory {
-    color: @green;
-    padding: 0 8px;
 }

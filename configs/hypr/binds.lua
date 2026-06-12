@@ -8,7 +8,7 @@ local alt = "ALT"
 
 -- ── Application Launchers ──────────────────────────────────────────────────
 hl.bind({ mod = super,       key = "Q",     exec = "kitty" })
-hl.bind({ mod = super,       key = "R",     exec = "wofi --show drun" })
+hl.bind({ mod = super,       key = "R",     exec = "rofi -show drun" })
 hl.bind({ mod = super,       key = "E",     exec = "kitty ranger" })
 hl.bind({ mod = super,       key = "B",     exec = "firefox" })
 
@@ -76,6 +76,7 @@ hl.bind({ mod = super .. "+" .. shift, key = "S", exec = "hyprshot -m region --c
 hl.bind({ mod = super,       key = "P",     exec = "hyprshot -m output --clipboard-only" })
 
 -- ── System ─────────────────────────────────────────────────────────────────
+hl.bind({ mod = super,       key = "ESC",   exec = "$HOME/.config/waybar/scripts/power-menu.sh" })
 hl.bind({ mod = super .. "+" .. alt, key = "Q", exec = "hyprctl dispatch exit" })
 hl.bind({ mod = super .. "+" .. shift, key = "R", exec = "hyprctl reload" })
 hl.bind({ mod = ctrl .. "+" .. alt, key = "Delete", exec = "hyprctl dispatch exit" })

@@ -14,7 +14,7 @@ The script MUST install all required packages via pacman. It MUST detect whether
 
 - GIVEN a clean CachyOS installation
 - WHEN the script runs
-- THEN it MUST install hyprland, waybar, kitty, ranger, wofi, hyprpaper, hyprlock, hypridle, dunst, pipewire, pipewire-pulse, wireplumber, polkit-kde-agent, and nerd-fonts
+- THEN it MUST install hyprland, waybar, kitty, ranger, rofi-wayland, swww, hyprlock, hypridle, bluez, bluez-utils, dunst, pipewire, pipewire-pulse, wireplumber, polkit-kde-agent, and nerd-fonts
 
 #### Scenario: Package already installed
 
@@ -54,13 +54,13 @@ The script MUST detect NVIDIA GPU and apply required environment variables. Dete
 
 ### Requirement: Wallpaper setup
 
-The script MUST copy the default wallpaper to ~/.config/hypr/wallpapers/ and configure hyprpaper to load it.
+The script MUST copy the default wallpaper to ~/.config/hypr/wallpapers/ and configure swww to load it with a fade transition.
 
-#### Scenario: Wallpaper configured
+#### Scenario: Wallpaper configured via swww
 
 - GIVEN the script completes
 - WHEN Hyprland starts
-- THEN the default wallpaper MUST be visible
+- THEN the default wallpaper MUST be visible via swww with a fade transition
 
 ### Requirement: Success summary
 
