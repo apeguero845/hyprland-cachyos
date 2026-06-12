@@ -1,0 +1,25 @@
+-- Monitor configuration
+-- Hyprland auto-detects monitors with preferred resolution.
+-- Override by uncommenting and editing the lines below.
+
+-- Single monitor example:
+-- hl.monitor({
+--     output = "eDP-1",
+--     mode = "1920x1080@144",
+--     position = "0x0",
+--     scale = 1,
+-- })
+
+-- Multi-monitor example:
+-- hl.monitor({
+--     output = "DP-1",
+--     mode = "2560x1440@144",
+--     position = "0x0",
+--     scale = 1,
+-- })
+-- hl.monitor({
+--     output = "HDMI-A-1",
+--     mode = "1920x1080@60",
+--     position = "2560x0",
+--     scale = 1,
+-- })

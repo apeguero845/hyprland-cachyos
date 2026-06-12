@@ -1,0 +1,13 @@
+# OS files
+Thumbs.db
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
+
+# SDD artifacts (specs stay, builds go)
+node_modules/
+__pycache__/
+*.pyc

@@ -1,0 +1,74 @@
+[
+    // ── TOP BAR ────────────────────────────────────────────────────────────
+    {
+        "layer": "top",
+        "position": "top",
+        "name": "top",
+        "height": 30,
+        "margin": "0 0 0 0",
+        "modules-left": ["hyprland/workspaces"],
+        "modules-center": ["clock"],
+        "modules-right": ["tray", "pulseaudio", "network"],
+
+        "hyprland/workspaces": {
+            "format": "{icon}",
+            "on-scroll-up": "hyprctl dispatch workspace e+1",
+            "on-scroll-down": "hyprctl dispatch workspace e-1",
+            "all-outputs": true
+        },
+
+        "clock": {
+            "format": "{:%H:%M  %d/%m}",
+            "tooltip-format": "{:%A, %d de %B de %Y}"
+        },
+
+        "pulseaudio": {
+            "format": "{icon} {volume}%",
+            "format-icons": ["", "", ""],
+            "on-click": "pavucontrol",
+            "scroll-step": 5
+        },
+
+        "network": {
+            "format-wifi": "{essid} ({signalStrength}%)",
+            "format-ethernet": " {ifname}",
+            "format-disconnected": "⚠ Sin red",
+            "tooltip-format": "{ipaddr}"
+        }
+    },
+
+    // ── BOTTOM BAR ─────────────────────────────────────────────────────────
+    {
+        "layer": "top",
+        "position": "bottom",
+        "name": "bottom",
+        "height": 28,
+        "margin": "0 0 0 0",
+        "modules-left": ["custom/app-launcher"],
+        "modules-center": ["hyprland/window"],
+        "modules-right": ["cpu", "memory", "network"],
+
+        "custom/app-launcher": {
+            "format": "  Apps",
+            "on-click": "wofi --show drun",
+            "tooltip": false
+        },
+
+        "hyprland/window": {
+            "format": "{}",
+            "rewrite": {
+                "(.*) — Mozilla Firefox": " $1",
+                "(.*) — " : "$1"
+            },
+            "max-length": 60
+        },
+
+        "cpu": {
+            "format": " {usage}%"
+        },
+
+        "memory": {
+            "format": " {}%"
+        }
+    }
+]
