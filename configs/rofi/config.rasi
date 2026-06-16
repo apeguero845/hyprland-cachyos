@@ -1,0 +1,72 @@
+/**
+ * Rofi configuration — Catppuccin Mocha
+ * Based on: https://catppuccin.com
+ */
+
+configuration {
+    modi: "drun,run,filebrowser";
+    show-icons: true;
+    icon-theme: "Papirus";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+@theme "/dev/null"
+
+* {
+    bg: #1e1e2e;
+    fg: #cdd6f4;
+    urgent: #f38ba8;
+    highlight: #89b4fa;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 600;
+    spacing: 8;
+    padding: 12;
+    background-color: @bg;
+    border: 2px solid #313244;
+    border-radius: 10;
+}
+
+inputbar {
+    spacing: 8;
+    padding: 8;
+    background-color: #313244;
+    border-radius: 8;
+    text-color: @fg;
+    placeholder: "Search apps...";
+}
+
+entry {
+    placeholder-color: #6c7086;
+}
+
+listview {
+    spacing: 4;
+    padding: 8;
+    lines: 8;
+    columns: 1;
+}
+
+element {
+    padding: 8;
+    border-radius: 6;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: #313244;
+    text-color: @highlight;
+}
+
+element-icon {
+    size: 24;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

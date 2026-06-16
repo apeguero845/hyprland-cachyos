@@ -8,7 +8,7 @@
         "margin": "0 0 0 0",
         "modules-left": ["hyprland/workspaces"],
         "modules-center": ["clock"],
-        "modules-right": ["tray", "pulseaudio", "network"],
+        "modules-right": ["tray", "pulseaudio", "network", "bluetooth", "cpu", "memory", "custom/power"],
 
         "hyprland/workspaces": {
             "format": "{icon}",
@@ -34,6 +34,28 @@
             "format-ethernet": " {ifname}",
             "format-disconnected": "⚠ Sin red",
             "tooltip-format": "{ipaddr}"
+        },
+
+        "bluetooth": {
+            "format": " {status}",
+            "format-disabled": " ",
+            "format-connected": " {num_connections}",
+            "tooltip-format": "{device_alias}",
+            "on-click": "bluetoothctl"
+        },
+
+        "cpu": {
+            "format": " {usage}%"
+        },
+
+        "memory": {
+            "format": " {}%"
+        },
+
+        "custom/power": {
+            "format": "⏻",
+            "on-click": "$HOME/.config/waybar/scripts/power-menu.sh",
+            "tooltip": false
         }
     },
 
@@ -46,11 +68,11 @@
         "margin": "0 0 0 0",
         "modules-left": ["custom/app-launcher"],
         "modules-center": ["hyprland/window"],
-        "modules-right": ["cpu", "memory", "network"],
+        "modules-right": [],
 
         "custom/app-launcher": {
             "format": "  Apps",
-            "on-click": "wofi --show drun",
+            "on-click": "rofi -show drun",
             "tooltip": false
         },
 
@@ -61,14 +83,6 @@
                 "(.*) — " : "$1"
             },
             "max-length": 60
-        },
-
-        "cpu": {
-            "format": " {usage}%"
-        },
-
-        "memory": {
-            "format": " {}%"
         }
     }
 ]

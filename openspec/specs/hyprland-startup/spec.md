@@ -18,13 +18,13 @@ The system MUST start Waybar on session start. Both top and bottom bars MUST be 
 
 ### Requirement: Wallpaper setter
 
-The system MUST start hyprpaper and set the default wallpaper on session start.
+The system MUST start swww and set the default wallpaper with a fade transition on session start.
 
-#### Scenario: Wallpaper applied
+#### Scenario: Wallpaper applied with fade
 
 - GIVEN Hyprland starts
 - WHEN the session initializes
-- THEN the default wallpaper MUST be displayed
+- THEN swww MUST be running and the default wallpaper MUST be displayed with a fade transition
 
 ### Requirement: Notification daemon
 

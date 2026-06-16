@@ -4,8 +4,9 @@
 -- Status bar
 hl.exec_once("waybar")
 
--- Wallpaper
-hl.exec_once("hyprpaper")
+-- Wallpaper daemon (swww)
+hl.exec_once("swww init")
+hl.exec_once("swww img ~/.config/hypr/wallpapers/default.jpg --transition-fade")
 
 -- Notifications
 hl.exec_once("dunst")
@@ -15,7 +16,3 @@ hl.exec_once("nm-applet --indicator")
 
 -- Polkit authentication agent
 hl.exec_once("/usr/lib/polkit-kde-authentication-agent-1")
-
--- Configure wallpaper via hyprpaper
--- (hyprpaper reads ~/.config/hypr/hyprpaper.conf)
-hl.exec_once("hyprctl hyprpaper wallpaper ,~/.config/hypr/wallpapers/default.jpg")
